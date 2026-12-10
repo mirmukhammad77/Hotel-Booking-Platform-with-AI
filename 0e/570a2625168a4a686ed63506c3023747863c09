@@ -1,0 +1,81 @@
+apps/web/.env.example
+  s_39e627b9f9246b::t_bf3de9296b2bf2 1-6
+apps/web/eslint.config.js
+  s_39e627b9f9246b::t_f1257a6595a32b 1-6,9,11,18-29,32
+apps/web/index.html
+  s_39e627b9f9246b::t_e6e9547fedbc93 7-12
+apps/web/package-lock.json
+  s_39e627b9f9246b::t_072ff6c6727ea5 11,13-14,16,19-21,231-236,285-344,497-534,1303,1747-1767,1806,2655-2669,2927,2935-2940,3023-3032,3081-3089,3190-3198
+apps/web/package.json
+  s_39e627b9f9246b::t_bbbc9e1ff5f12d 10-11,14,16-17,19,22-24
+apps/web/public/favicon.svg
+  s_39e627b9f9246b::t_463a5730c01662 1
+apps/web/src/App.tsx
+  s_39e627b9f9246b::t_e8644a9327932a 1
+apps/web/src/app/app.tsx
+  s_39e627b9f9246b::t_a99b8ffd575446 1-55
+apps/web/src/components/ui/alert.tsx
+  s_39e627b9f9246b::t_1e4252cfa8d5d9 1-75
+apps/web/src/components/ui/badge.tsx
+  s_39e627b9f9246b::t_0f599e1ee68f17 1-51
+apps/web/src/components/ui/button.tsx
+  s_39e627b9f9246b::t_e56eb83026b298 1-3,39-40,54,57
+apps/web/src/components/ui/input.tsx
+  s_39e627b9f9246b::t_c57242de83a62e 1-19
+apps/web/src/components/ui/label.tsx
+  s_39e627b9f9246b::t_b62cfc1da2809c 1-17
+apps/web/src/features/auth/api/auth-api.ts
+  s_39e627b9f9246b::t_eb522add78b7ac 1-36
+apps/web/src/features/auth/components/auth-form.tsx
+  s_39e627b9f9246b::t_d3837e8671285d 1-265
+apps/web/src/features/auth/components/auth-layout.tsx
+  s_39e627b9f9246b::t_1e5e32b66d6b9f 1-75
+apps/web/src/features/auth/components/auth-result.tsx
+  s_39e627b9f9246b::t_7656dcc354c266 1-32
+apps/web/src/features/auth/index.ts
+  s_39e627b9f9246b::t_f909fb7f9bcccf 1-3
+apps/web/src/features/auth/model/types.ts
+  s_39e627b9f9246b::t_64d500ce448800 1-7
+apps/web/src/features/auth/model/validation.ts
+  s_39e627b9f9246b::t_ce82320c5bfb56 1-24
+apps/web/src/features/auth/pages/auth-page.tsx
+  s_39e627b9f9246b::t_0301aeca5018a2 1-79
+apps/web/src/features/auth/pages/welcome-page.tsx
+  s_39e627b9f9246b::t_ed75d04723186e 1-35
+apps/web/src/index.css
+  s_39e627b9f9246b::t_28fa9ad64a29eb 2,4,6-31,33-52,55-57,59-60,62-64,66-70,74-82
+apps/web/src/lib/utils.ts
+  s_39e627b9f9246b::t_8f0ccb55d4a6d8 1-6
+apps/web/src/main.tsx
+  s_39e627b9f9246b::t_060f1ebda79a44 1-4,6,10
+apps/web/src/shared/api/http.ts
+  s_39e627b9f9246b::t_2d2b09bf0ecf31 1-60
+apps/web/src/shared/ui/brand.tsx
+  s_39e627b9f9246b::t_40092fbf0b911c 1-27
+apps/web/src/shared/ui/form-field.tsx
+  s_39e627b9f9246b::t_29098248d50a74 1-61
+apps/web/src/shared/ui/icon.tsx
+  s_39e627b9f9246b::t_32611c72a5a756 1-41
+apps/web/tests/auth.test.ts
+  s_39e627b9f9246b::t_44521a726187e6 1-137
+apps/web/vite.config.ts
+  s_39e627b9f9246b::t_9eeb4b63e74b12 1-4,6-11,13-22
+apps/web/README.md
+  s_39e627b9f9246b::t_4deec94fcd80b9 1,3,5,7,9-13,15-36,38,40,42,44-49,51,53-56,59,61-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "0e570a2625168a4a686ed63506c3023747863c09",
+  "prompts": {},
+  "sessions": {
+    "s_39e627b9f9246b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f18-d86f-7670-8e8a-99c55da25be2",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Mirmuxammad <mirmuxammad@gmail.com>"
+    }
+  }
+}

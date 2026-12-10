@@ -1,0 +1,59 @@
+apps/api/prisma.config.ts
+  s_c4b53e05026e32::t_ee3ff2a9e3daa4 8
+apps/api/prisma/migrations/20261210100000_create_hotels_and_room_types/migration.sql
+  s_6e32ef9f6b4aea::t_e31775e021d702 1-44
+apps/api/prisma/migrations/20261210110000_add_booking_availability/migration.sql
+  s_6e32ef9f6b4aea::t_42766c4070de3e 1-27
+apps/api/src/modules/hotels/dtos/create-hotel.dto.ts
+  s_6e32ef9f6b4aea::t_ad007fa17305dc 1-60
+apps/api/src/modules/prisma/prisma.service.ts
+  s_c4b53e05026e32::t_0c2abb9cde199b 21
+apps/api/test/hotel-catalog.e2e-spec.ts
+  s_6e32ef9f6b4aea::t_08d85163e30edf 1-138
+apps/api/test/hotel-catalog.spec.ts
+  s_6e32ef9f6b4aea::t_20e80fff9700f8 1-77
+apps/api/test/hotel-room-creation.spec.ts
+  s_6e32ef9f6b4aea::t_ed06227ef38960 1-154
+apps/api/README.md
+  s_6e32ef9f6b4aea::t_1f7f1507035f7c 38,41,59-180
+apps/api/package.json
+  s_6e32ef9f6b4aea::t_7130132d4c61e8 15
+apps/api/prisma/models/booking.prisma
+  s_6e32ef9f6b4aea::t_e657e45e5a7462 1-23
+apps/api/prisma/models/room.prisma
+  s_6e32ef9f6b4aea::t_cb972e6173ed5d 1-15
+apps/api/prisma/seed.ts
+  s_6e32ef9f6b4aea::t_9c011ad6341712 1-191
+apps/api/src/modules/hotels/hotel.repository.ts
+  s_6e32ef9f6b4aea::t_4e127667af4384 1-138
+apps/api/src/modules/rooms/room.module.ts
+  s_6e32ef9f6b4aea::t_37fd0644c506cd 1-13
+apps/api/src/modules/rooms/room.repository.ts
+  s_6e32ef9f6b4aea::t_1a2872bd53a4cb 1-12
+apps/api/src/modules/rooms/room.service.ts
+  s_6e32ef9f6b4aea::t_b8f3193b1b14b5 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "c649f68ac03edfd70e902226c738b87194011d8f",
+  "prompts": {},
+  "sessions": {
+    "s_6e32ef9f6b4aea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f3b-285f-7d00-b794-862dced12671",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Mirmuxammad <mirmuxammad@gmail.com>"
+    },
+    "s_c4b53e05026e32": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eab-1e9d-7c11-a88b-3af457e850cc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Mirmuxammad <mirmuxammad@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+apps/web/.env.example
+  s_39e627b9f9246b::t_3a0af946ff35b8 1
+apps/web/README.md
+  s_39e627b9f9246b::t_806b5bbb722e3c 3,15,17-26,40-45,48-49,61-65,81,85
+apps/web/package.json
+  s_39e627b9f9246b::t_bf29483cb4bab7 11
+apps/web/src/app/app.tsx
+  s_39e627b9f9246b::t_914bd32b44268f 1,4-13,16-20,22-24,28-42,44-54,65-90,92-96,98-100
+apps/web/src/components/ui/card.tsx
+  s_39e627b9f9246b::t_1e9b86d73ea10a 1-102
+apps/web/src/components/ui/native-select.tsx
+  s_39e627b9f9246b::t_b88d9caa4f1d5b 1-64
+apps/web/src/components/ui/skeleton.tsx
+  s_39e627b9f9246b::t_b2f51263084648 1-13
+apps/web/src/components/ui/textarea.tsx
+  s_39e627b9f9246b::t_4e181e5f28822e 1-17
+apps/web/src/features/auth/pages/welcome-page.tsx
+  s_39e627b9f9246b::t_35ff2098b49d1e 4,30-38
+apps/web/src/features/hotels/api/hotels-api.ts
+  s_39e627b9f9246b::t_d38a0bd8031561 1-126
+apps/web/src/features/hotels/components/editor-field.tsx
+  s_39e627b9f9246b::t_eaaf895912aa12 1-37
+apps/web/src/features/hotels/components/hotel-card.tsx
+  s_39e627b9f9246b::t_3e5d496f58a9bd 1-75
+apps/web/src/features/hotels/components/hotel-image.tsx
+  s_39e627b9f9246b::t_011473d4ab75ff 1-35
+apps/web/src/features/hotels/components/hotel-layout.tsx
+  s_39e627b9f9246b::t_c74839434a898d 1-79
+apps/web/src/features/hotels/components/resource-state.tsx
+  s_39e627b9f9246b::t_dad773c1875f5a 1-66
+apps/web/src/features/hotels/components/search-form.tsx
+  s_39e627b9f9246b::t_8b4cdd1d425e7a 1-216
+apps/web/src/features/hotels/model/filters.ts
+  s_39e627b9f9246b::t_524ba5240e13bf 1-82
+apps/web/src/features/hotels/model/money.ts
+  s_39e627b9f9246b::t_917644d40f02e7 1-27
+apps/web/src/features/hotels/model/types.ts
+  s_39e627b9f9246b::t_943afd57a4ca11 1-99
+apps/web/src/features/hotels/model/validation.ts
+  s_39e627b9f9246b::t_43051b13e6aa87 1-111
+apps/web/src/features/hotels/pages/catalog-page.tsx
+  s_39e627b9f9246b::t_84f5d020c757fb 1-130
+apps/web/src/features/hotels/pages/create-hotel-page.tsx
+  s_39e627b9f9246b::t_2247c4d4b92250 1-271
+apps/web/src/features/hotels/pages/create-room-page.tsx
+  s_39e627b9f9246b::t_6b9e19e39d3985 1-177
+apps/web/src/shared/api/http.ts
+  s_39e627b9f9246b::t_1e17dfc83d23aa 17-40,44,46,52-57
+apps/web/src/shared/hooks/use-resource.ts
+  s_39e627b9f9246b::t_11ad39b91e4cf4 1-38
+apps/web/src/shared/hooks/use-submission.ts
+  s_39e627b9f9246b::t_74d79da3a4aa9c 1-58
+apps/web/src/shared/routing/app-link.tsx
+  s_39e627b9f9246b::t_01a78dc0b05138 1-33
+apps/web/src/shared/routing/navigation.ts
+  s_39e627b9f9246b::t_2a6f5719a89b00 1-19
+apps/web/src/shared/ui/brand.tsx
+  s_39e627b9f9246b::t_4fcc18b0ae3b74 1-2,5,7,27
+apps/web/src/shared/ui/form-field.tsx
+  s_39e627b9f9246b::t_0dde5f0e7d9049 4,40-44
+apps/web/tests/hotels.test.ts
+  s_39e627b9f9246b::t_3306000e43ceb4 1-231
+apps/web/src/features/hotels/index.ts
+  s_39e627b9f9246b::t_ed8c82734c065c 1-5
+apps/web/src/features/hotels/pages/hotel-page.tsx
+  s_39e627b9f9246b::t_31ca4589e4bf98 1-302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "39f41307a96e528c36a4416db5ec7d2d8eb29d05",
+  "prompts": {},
+  "sessions": {
+    "s_39e627b9f9246b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f18-d86f-7670-8e8a-99c55da25be2",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Mirmuxammad <mirmuxammad@gmail.com>"
+    }
+  }
+}

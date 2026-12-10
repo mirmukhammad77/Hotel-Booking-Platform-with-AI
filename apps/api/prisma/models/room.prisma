@@ -1,0 +1,15 @@
+model RoomType {
+  id               String   @id @default(uuid()) @db.Uuid
+  hotelId          String   @db.Uuid
+  hotel            Hotel    @relation(fields: [hotelId], references: [id])
+  name             String
+  capacity         Int
+  areaSqm          Decimal  @db.Decimal(6, 2)
+  nightlyPriceMinor Int
+  totalUnits       Int
+  bookings         Booking[]
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([hotelId, name])
+  @@map("room_types")
+}

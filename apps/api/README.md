@@ -35,10 +35,10 @@ The start and build scripts generate Prisma Client automatically. Startup runs `
 - `src/prisma/prisma.module.ts` exports `PrismaService`. Import `PrismaModule` in any feature module that needs it, then inject `PrismaService` into that feature's service.
 - `src/app.module.ts` loads environment variables with `ConfigModule` and registers `PrismaModule`.
 
-The schema currently has no models, so the database has no application tables or migrations yet. After adding your first model:
+The schema includes users, hotels, room types, and booking records for availability. Apply committed migrations before starting the API:
 
 ```bash
-npm run prisma:migrate -- --name init
+npm run prisma:deploy
 npm run prisma:generate
 ```
 
@@ -56,7 +56,128 @@ npm run lint
 npm run test:e2e          # Verify Nest can query the configured database
 ```
 
-The database integration test runs a read-only query against `DATABASE_URL`; PostgreSQL must be running. The unit-test command has no unit test files yet.
+The database integration tests use `DATABASE_URL`; PostgreSQL must be running and migrations must be applied. Catalog tests create fixtures inside transactions that are rolled back after each test. `npm test` checks creation and catalog validation and error handling without connecting to PostgreSQL.
+
+## Sample data
+
+Run the seed from `apps/api` after applying migrations:
+
+```bash
+npm run prisma:deploy
+npm run prisma:generate
+npm run prisma:seed
+```
+
+The seed creates 100 sample hotels across Tashkent, Samarkand, Bukhara, Khiva, Nukus, Fergana, Andijan, Namangan, Termez, and Kokand. Each hotel has Standard, Deluxe, Suite, and Family room types, for 400 room types total. Hotels include photos, amenities, 1–5 stars, and UZS pricing; room types vary in capacity, area, nightly price, and available unit count.
+
+Seeded hotels belong to the dedicated `catalog.seed@example.test` user, which is created with a randomly generated, hashed password. Stable record IDs and duplicate skipping make the seed safe to rerun without replacing existing records. The script verifies that all 100 hotels have four seeded room types before committing its transaction.
+
+## Hotel catalog
+
+Photos remain external URLs in `photoUrls`; the API does not upload or store image files.
+
+### List hotels
+
+`GET /hotels`
+
+```text
+GET /hotels?city=Tashkent&checkIn=2035-01-10&checkOut=2035-01-13&guests=2&minPriceMinor=20000000&maxPriceMinor=100000000&stars=4&sort=price_asc&page=1&limit=20
+```
+
+All filters are optional:
+
+| Parameter | Meaning |
+| --- | --- |
+| `city` | Case-insensitive exact city name |
+| `checkIn`, `checkOut` | Hotel-local calendar dates in `YYYY-MM-DD` format; supply both, with checkout after check-in |
+| `guests` | Minimum capacity of a single room type; positive integer |
+| `minPriceMinor`, `maxPriceMinor` | Inclusive nightly price bounds in the hotel's currency's minor units |
+| `stars` | Exact star rating, from 1 to 5 |
+| `sort` | `newest` (default), `price_asc`, `price_desc`, `stars_asc`, `stars_desc`, `name_asc`, `name_desc` |
+| `page` | Positive integer, default `1` |
+| `limit` | Results per page, from 1 to 100, default `20` |
+
+Price filters and guest capacity must match the same room type. Price sorting uses the cheapest matching room type for each hotel. Prices are compared as stored; the sample dataset uses UZS throughout, and the API does not convert currencies.
+
+Responses have the following structure:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 0,
+    "totalPages": 0
+  }
+}
+```
+
+Each returned hotel includes its photos, amenities, matching `roomTypes`, and `minNightlyPriceMinor`. Room types include `availableUnits`. Hotels with no matching available room types are excluded. A page beyond the last page returns an empty `data` array while retaining the correct total.
+
+### Hotel details
+
+`GET /hotels/:id`
+
+```text
+GET /hotels/:id?checkIn=2035-01-10&checkOut=2035-01-13&guests=4
+```
+
+Details accept `checkIn`, `checkOut`, `guests`, `minPriceMinor`, and `maxPriceMinor`. The response contains the hotel and matching room types. An existing hotel with no matching rooms returns `200` with `roomTypes: []` and `minNightlyPriceMinor: null`. A missing hotel returns `404`; an invalid UUID or query returns `400`.
+
+### Date availability
+
+Check-in is inclusive and checkout is exclusive. Availability is the minimum remaining unit count across the entire selected stay, based on peak simultaneous reservations. Adjacent bookings can share a checkout/check-in date. Confirmed bookings and pending bookings with a future `expiresAt` reserve units; cancelled, expired, completed, and overdue pending bookings do not. Database sessions use UTC for timestamps; stay dates remain hotel-local calendar dates.
+
+Without dates, `availableUnits` is the room type's total inventory. Catalog queries use a consistent database snapshot for counts, pagination, and room availability. Search does not reserve inventory; booking creation will need its own concurrency protection.
+
+The booking schema is the foundation for availability. Booking creation, automatic status changes, cancellation, orders, and payments will be implemented separately.
+
+## Hotel and room creation
+
+Both endpoints return the created record with HTTP `201`. Request bodies are validated; invalid input and unknown fields return `400`.
+
+### Create a hotel
+
+`POST /hotels`
+
+```json
+{
+  "ownerId": "e39c9250-bd3c-4973-9208-217646886a81",
+  "name": "City Hotel",
+  "description": "A comfortable hotel in the city center.",
+  "city": "Tashkent",
+  "address": "10 Amir Temur Avenue",
+  "stars": 4,
+  "photoUrls": ["https://example.com/hotel.jpg"],
+  "amenities": ["Wi-Fi", "Pool"],
+  "currency": "UZS",
+  "timeZone": "Asia/Tashkent",
+  "checkInTime": "14:00"
+}
+```
+
+Use an existing user's UUID for `ownerId`; a missing owner returns `404`. `photoUrls` and `amenities` may be omitted and default to empty arrays. Stars must be an integer from 1 to 5, currency an uppercase ISO 4217 code, timezone an IANA timezone, and check-in time a hotel-local time in `HH:mm` format. The returned `checkInTime` uses Prisma's ISO date serialization with a `1970-01-01` reference date; its time portion is the hotel's local check-in time.
+
+The current authentication flow does not issue access tokens or provide guards, so `ownerId` is supplied in the body. These creation endpoints follow that existing authentication setup.
+
+### Create a room type
+
+`POST /hotels/:hotelId/room-types`
+
+```json
+{
+  "name": "Standard",
+  "capacity": 2,
+  "areaSqm": 24.5,
+  "nightlyPriceMinor": 50000000,
+  "totalUnits": 10
+}
+```
+
+Use the created hotel's UUID in the URL. A missing hotel returns `404`, and a duplicate room-type name within that hotel returns `409`. Each room type belongs to one hotel; the same name can be used in different hotels.
+
+Capacity, nightly price, and unit count must be positive integers. `nightlyPriceMinor` is expressed in the hotel's currency's minor units. Area must be a positive number with at most two decimal places, up to `9999.99` square meters. Prisma serializes the returned decimal area as a string.
 
 ## Setup errors explained
 

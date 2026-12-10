@@ -4,6 +4,7 @@ model User {
     password  String
     username  String
     createdAt DateTime @default(now()) @db.Timestamptz(3)
+    hotel Hotel[]  
 
     @@map("users")
 }

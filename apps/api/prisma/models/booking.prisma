@@ -1,0 +1,23 @@
+enum BookingStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+  expired
+}
+
+model Booking {
+  id         String        @id @default(uuid()) @db.Uuid
+  roomTypeId String        @db.Uuid
+  roomType   RoomType      @relation(fields: [roomTypeId], references: [id])
+  checkIn    DateTime      @db.Date
+  checkOut   DateTime      @db.Date
+  units      Int           @default(1)
+  status     BookingStatus @default(pending)
+  expiresAt  DateTime      @db.Timestamptz(3)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([roomTypeId, checkIn, checkOut])
+  @@index([status, expiresAt])
+  @@map("bookings")
+}

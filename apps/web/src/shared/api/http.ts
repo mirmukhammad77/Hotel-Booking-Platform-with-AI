@@ -14,19 +14,47 @@ export async function postJson(
   body: unknown,
   signal?: AbortSignal,
 ): Promise<unknown> {
+  return requestJson(baseUrl, path, {
+    method: "POST",
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+export async function getJson(
+  baseUrl: string,
+  path: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  return requestJson(baseUrl, path, { method: "GET", signal });
+}
+
+async function requestJson(
+  baseUrl: string,
+  path: string,
+  options: RequestInit,
+): Promise<unknown> {
+  const timeout = AbortSignal.timeout(15000);
+  const signal = options.signal
+    ? AbortSignal.any([options.signal, timeout])
+    : timeout;
   let response: Response;
   try {
     response = await fetch(`${baseUrl.replace(/\/$/, "")}${path}`, {
-      method: "POST",
+      ...options,
       headers: {
-        "Content-Type": "application/json",
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
         Accept: "application/json",
       },
-      body: JSON.stringify(body),
       signal,
     });
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (options.signal?.aborted) throw error;
+    if (timeout.aborted)
+      throw new ApiError(
+        "This is taking longer than expected. Please try again.",
+        408,
+      );
     throw new ApiError(
       "We couldn’t connect. Check your connection and try again.",
       0,

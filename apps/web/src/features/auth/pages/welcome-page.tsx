@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/shared/ui/icon";
+import { AppLink } from "@/shared/routing/app-link";
 import { AuthLayout } from "../components/auth-layout";
 import { AuthResult } from "../components/auth-result";
 import type { User } from "../model/types";
@@ -26,8 +27,15 @@ export function WelcomePage({
             Signed in
           </Badge>
         </div>
-        <Button className="mt-7 h-12 w-full justify-between" onClick={onLeave}>
-          Back to sign in <Icon name="arrow" />
+        <Button
+          className="mt-7 h-12 w-full justify-between"
+          render={<AppLink href="/hotels" />}
+          nativeButton={false}
+        >
+          Explore stays <Icon name="arrow" />
+        </Button>
+        <Button variant="ghost" className="mt-3 w-full" onClick={onLeave}>
+          Sign out
         </Button>
       </AuthResult>
     </AuthLayout>

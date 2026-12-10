@@ -1,8 +1,10 @@
+import { AppLink } from "@/shared/routing/app-link";
+
 export function Brand() {
   return (
-    <a
+    <AppLink
       className="inline-flex items-center gap-2.5 text-[32px] leading-none font-semibold tracking-[-1.8px]"
-      href="/login"
+      href="/hotels"
       aria-label="Haven home"
     >
       <svg
@@ -22,6 +24,6 @@ export function Brand() {
       <span>
         haven<span className="text-[#bac894]">.</span>
       </span>
-    </a>
+    </AppLink>
   );
 }

@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -36,7 +37,11 @@ export function FormField({
           id={id}
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? descriptionId : undefined}
-          className="h-12 rounded-md bg-card pr-12 pl-10 text-sm shadow-none md:text-sm"
+          className={cn(
+            "h-12 rounded-md bg-card text-sm shadow-none md:text-sm",
+            icon ? "pl-10" : "pl-3",
+            action ? "pr-12" : "pr-3",
+          )}
         />
         {action && (
           <span className="absolute inset-y-0 right-1.5 flex items-center">

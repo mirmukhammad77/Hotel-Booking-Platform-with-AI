@@ -1,11 +1,13 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
-import { ValidatorConfig } from './shared/configs/validator.config.js';
+import { ConfigService } from '@nestjs/config';
+import { AppModule } from './app.module.ts';
+import { ValidatorConfig } from './shared/configs/validator.config.ts';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  const configService = app.get('ConfigService');
+  const configService = app.get(ConfigService);
+  app.enableShutdownHooks();
 
   app.useGlobalPipes(ValidatorConfig);
 

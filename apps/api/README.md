@@ -1,114 +1,78 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+﻿# Hotel Booking API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS API using Prisma ORM 7.10.1 and PostgreSQL.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Local setup
 
-## Description
+Run commands from `apps/api`. Use Node.js 22.12+ (22 LTS) or 24 LTS.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+1. Install dependencies with `npm ci`.
+2. Start your PostgreSQL service. The local server used for this setup listens on `127.0.0.1:5432`.
+3. Create the database once, using pgAdmin's query tool connected to the `postgres` database:
 
-## Project setup
+   ```sql
+   CREATE DATABASE hotel_booking;
+   ```
 
-```bash
-$ npm install
-```
+   The database has already been created on this machine.
 
-## Compile and run the project
+4. If you do not have a `.env`, copy `.env.example` to `.env`. Set `DATABASE_URL` to your own PostgreSQL username and password. URL-encode special characters in credentials. Keep `.env` out of Git.
+5. Validate and start the API:
 
-```bash
-# development
-$ npm run start
+   ```bash
+   npm run prisma:validate
+   npm run start:dev
+   ```
 
-# watch mode
-$ npm run start:dev
+The start and build scripts generate Prisma Client automatically. Startup runs `SELECT 1` through Prisma, so a successful startup confirms the database connection. `PORT` in `.env` controls the HTTP port; it is separate from PostgreSQL's port.
 
-# production mode
-$ npm run start:prod
-```
+## How the pieces fit together
 
-## Run tests
+- `prisma/schema.prisma` selects PostgreSQL and defines future tables as models.
+- `prisma.config.ts` loads `.env` and supplies `DATABASE_URL` to Prisma CLI commands.
+- `src/generated/prisma` contains the generated client. It is ignored by Git and regenerated from the schema.
+- `src/prisma/prisma.service.ts` imports that generated client and uses `PrismaPg` to connect to PostgreSQL. Nest creates one shared service and closes its connection pool at shutdown.
+- `src/prisma/prisma.module.ts` exports `PrismaService`. Import `PrismaModule` in any feature module that needs it, then inject `PrismaService` into that feature's service.
+- `src/app.module.ts` loads environment variables with `ConfigModule` and registers `PrismaModule`.
+
+The schema currently has no models, so the database has no application tables or migrations yet. After adding your first model:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run prisma:migrate -- --name init
+npm run prisma:generate
 ```
 
-## Deployment
+Commit the schema and generated migration files. After subsequent model changes, create another named migration and regenerate the client. Apply committed migrations in a deployment with `npm run prisma:deploy`.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Useful commands
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run prisma:validate   # Check schema syntax and configuration
+npm run prisma:generate   # Regenerate the TypeScript client
+npm run prisma:studio     # Open the database browser
+npm run build             # Generate the client and compile the API
+npm run start:prod        # Run the compiled API after building
+npm run lint
+npm run test:e2e          # Verify Nest can query the configured database
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The database integration test runs a read-only query against `DATABASE_URL`; PostgreSQL must be running. The unit-test command has no unit test files yet.
 
-## Observability
+## Setup errors explained
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+- `ECONNREFUSED 127.0.0.1:5433`: the URL pointed to the wrong port. This machine's PostgreSQL service listens on `5432`.
+- `database "hotel_booking" does not exist`: PostgreSQL was reachable, but the named database had not been created. Creating the database fixed this.
+- Missing or uninitialized Prisma Client: the `prisma-client` generator writes to `src/generated/prisma`, so the service must import from that location instead of `@prisma/client`. Generate the client before compiling.
+- Missing `ConfigService`: register `ConfigModule.forRoot()` and retrieve the provider by its class, `app.get(ConfigService)`.
+- Prisma service excluded from the build: the build includes `src` only, so the Nest service belongs under `src/prisma`, while the schema stays in `prisma`.
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+The CLI config was renamed from `prisma7.config.ts` to the conventional `prisma.config.ts`. Prisma 7.10.1 could load the old name; that name was not the database connection failure.
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+If `node` or `npm` fails with `mise-shim: failed to execute mise`, repair your mise installation or put your installed Node.js directory before the broken mise shims in `PATH`. This is a shell configuration issue, separate from Prisma.
 
-## Resources
+On this machine, the following PowerShell commands use the installed Node 22 runtime for the current terminal session. `npm.cmd` also avoids the blocked `npm.ps1` wrapper without changing PowerShell's execution policy:
 
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```powershell
+$env:Path = 'C:\Users\asus\AppData\Local\mise\installs\node\22.23.4;' + $env:Path
+npm.cmd run start:dev
+```
